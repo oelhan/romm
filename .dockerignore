@@ -1,50 +1,28 @@
-# Local secrets / env
-.env
+# Configuration
 **/.env
 
-# Git / editor / OS
-.git
-.gitignore
-.gitattributes
-**/.DS_Store
+# Frontend
+**/assets/library/
+**/node_modules/
+# Fetched by the emulator stage; a dev container leaves symlinks here on the host
+frontend/assets/emulatorjs/*
+!frontend/assets/emulatorjs/*.svg
+frontend/assets/ruffle/*
+!frontend/assets/ruffle/*.svg
+!frontend/assets/ruffle/*.png
+frontend/assets/jsdos
+frontend/assets/pico8
+frontend/assets/gme
+frontend/assets/easyrpg
 
-# IDE / dev containers
-.vscode/
-.devcontainer/
-
-# Python virtualenvs & caches
-.venv/
-**/.venv/
+# Backend
+backend/tests/
 **/venv/
-**/__pycache__/
+**/.venv/
 **/.mypy_cache/
 **/.pytest_cache/
-**/.ruff_cache/
+**/__pycache__/
 
-# Node caches
-**/node_modules/
-**/.npm/
-**/.vite/
-
-# CI / metadata not needed in image
-.github/
-
-# Mock & test data (requested)
-romm_mock/
-**/romm_mock/
-backend/tests/
+# Testing
 **/romm_test/
-
-# Local-only docker compose files/examples (not needed in image)
-docker-compose.yml
-examples/
-
-# Local tools / docs not required for runtime
-**/*.md
-CODE_OF_CONDUCT.md
-CONTRIBUTING.md
-DEVELOPER_SETUP.md
-SECURITY.md
-
-# Note: we intentionally do NOT ignore `docker/` because `docker/Dockerfile`
-# copies init scripts and nginx/gunicorn configs from that folder.
+**/romm_mock/
